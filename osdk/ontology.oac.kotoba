@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4322
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.productionclerkingisco4322.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4322")
+  (:iri-base "https://itonami.cloud/ns/production-clerking-isco-4322#")
+
+  (class :production-clerking-isco-4322/ProductionRun
+    (:extends [:kotoba/Resource])
+    (:implements [:production-clerking-isco-4322/DomainGovernedArtifact])
+    (:primary-key :production-clerking-isco-4322/runId)
+    (:required [:production-clerking-isco-4322/runId :production-clerking-isco-4322/runLabel :production-clerking-isco-4322/ticketCount :production-clerking-isco-4322/startedAt :production-clerking-isco-4322/closedAt :production-clerking-isco-4322/isClosed :production-clerking-isco-4322/governorId])
+    (:invariant "A run cannot transition to closed while any associated WIP record has an unreconciled discrepancyDelta.")
+    (:meaning "Governs the state transitions of a production run from open to closed."))
+
+  (class :production-clerking-isco-4322/JobTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:production-clerking-isco-4322/DomainGovernedArtifact])
+    (:primary-key :production-clerking-isco-4322/ticketId)
+    (:required [:production-clerking-isco-4322/ticketId :production-clerking-isco-4322/ticketCode :production-clerking-isco-4322/routingStep :production-clerking-isco-4322/quantityOrdered :production-clerking-isco-4322/quantityCompleted :production-clerking-isco-4322/scannedAt :production-clerking-isco-4322/runId])
+    (:invariant "Actions classified as safety-critical or high-impact must always pass through the governor gate before execution.")
+    (:meaning "Encodes the safety and reconciliation rules the ClerkingGovernor enforces before approving actions."))
+
+  (class :production-clerking-isco-4322/WorkInProgressRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:production-clerking-isco-4322/DomainGovernedArtifact])
+    (:primary-key :production-clerking-isco-4322/wipId)
+    (:required [:production-clerking-isco-4322/wipId :production-clerking-isco-4322/countedQuantity :production-clerking-isco-4322/expectedQuantity :production-clerking-isco-4322/discrepancyDelta :production-clerking-isco-4322/capturedAt :production-clerking-isco-4322/isReconciled :production-clerking-isco-4322/runId])
+    (:invariant "No two scan events for the same ticketId may share the same scannedAt timestamp.")
+    (:meaning "Ensures that every job ticket scan is timestamped, attributable to the robot, and idempotent."))
+
+  (class :production-clerking-isco-4322/ClerkingActor
+    (:extends [:kotoba/Resource])
+    (:implements [:production-clerking-isco-4322/DomainGovernedArtifact])
+    (:primary-key :production-clerking-isco-4322/actorId)
+    (:required [:production-clerking-isco-4322/actorId :production-clerking-isco-4322/actorLabel :production-clerking-isco-4322/trustLevel :production-clerking-isco-4322/lastHeartbeat :production-clerking-isco-4322/isActive])
+    (:invariant "An entry with isImmutable set to true must reject any subsequent write operations.")
+    (:meaning "Guarantees that reconciliation entries, once sealed, cannot be altered or deleted."))
+
+  (class :production-clerking-isco-4322/ClerkingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:production-clerking-isco-4322/DomainGovernedArtifact])
+    (:primary-key :production-clerking-isco-4322/governorId)
+    (:required [:production-clerking-isco-4322/governorId :production-clerking-isco-4322/governorLabel :production-clerking-isco-4322/policyVersion :production-clerking-isco-4322/lastPolicyUpdate :production-clerking-isco-4322/enforcesSafetyGate :production-clerking-isco-4322/actorId])
+    (:invariant "An actor's trustLevel may only increase through governor-mediated review, never by self-assignment.")
+    (:meaning "Manages the trust level of the ClerkingActor based on historical governor approval rates."))
+
+  (class :production-clerking-isco-4322/ReconciliationEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:production-clerking-isco-4322/DomainGovernedArtifact])
+    (:primary-key :production-clerking-isco-4322/entryId)
+    (:required [:production-clerking-isco-4322/entryId :production-clerking-isco-4322/outcome :production-clerking-isco-4322/variancePercent :production-clerking-isco-4322/recordedAt :production-clerking-isco-4322/isImmutable :production-clerking-isco-4322/wipId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording the outcome of a reconciliation between robot-counted WIP and planned production quantities."))
+
+  (relation :production-clerking-isco-4322/runContainsTickets
+    (:from :production-clerking-isco-4322/ProductionRun)
+    (:to :production-clerking-isco-4322/JobTicket)
+    (:foreign-key :production-clerking-isco-4322/runId))
+
+  (relation :production-clerking-isco-4322/runHasWipRecords
+    (:from :production-clerking-isco-4322/ProductionRun)
+    (:to :production-clerking-isco-4322/WorkInProgressRecord)
+    (:foreign-key :production-clerking-isco-4322/runId))
+
+  (relation :production-clerking-isco-4322/actorProposesToGovernor
+    (:from :production-clerking-isco-4322/ClerkingActor)
+    (:to :production-clerking-isco-4322/ClerkingGovernor)
+    (:foreign-key :production-clerking-isco-4322/actorId))
+
+  (relation :production-clerking-isco-4322/governorApprovesRun
+    (:from :production-clerking-isco-4322/ClerkingGovernor)
+    (:to :production-clerking-isco-4322/ProductionRun)
+    (:foreign-key :production-clerking-isco-4322/governorId))
+
+  (relation :production-clerking-isco-4322/wipRecordYieldsEntry
+    (:from :production-clerking-isco-4322/WorkInProgressRecord)
+    (:to :production-clerking-isco-4322/ReconciliationEntry)
+    (:foreign-key :production-clerking-isco-4322/wipId))
+
+  (action :production-clerking-isco-4322/scan-job-ticket
+    (:target :production-clerking-isco-4322/JobTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a robot scan event on a job ticket, updating scannedAt and quantityCompleted fields."))
+
+  (action :production-clerking-isco-4322/capture-wip-snapshot
+    (:target :production-clerking-isco-4322/WorkInProgressRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new work-in-progress record from robot-counted quantities at a given routing step."))
+
+  (action :production-clerking-isco-4322/propose-run-closure
+    (:target :production-clerking-isco-4322/ProductionRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a closure proposal for a production run, requiring governor approval if discrepancies exist."))
+
+  (action :production-clerking-isco-4322/approve-governed-action
+    (:target :production-clerking-isco-4322/ClerkingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor approval decision on a pending action proposed by the clerking actor."))
+
+  (action :production-clerking-isco-4322/seal-reconciliation-entry
+    (:target :production-clerking-isco-4322/ReconciliationEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a reconciliation entry as immutable in the audit ledger, preventing further modification."))
+
+)
