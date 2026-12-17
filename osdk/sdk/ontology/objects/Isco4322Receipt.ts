@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRun } from './ProductionRun.js';
+import type { Isco4322SchemeEntry } from './Isco4322SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace JobTicket {
+export namespace Isco4322Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'quantityCompleted'
-    | 'quantityOrdered'
-    | 'routingStep'
-    | 'runId'
-    | 'scannedAt'
-    | 'ticketCode'
-    | 'ticketId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly run: $SingleLinkAccessor<ProductionRun>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4322SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace JobTicket {
     /**
      *   property status: active
      *
-     *   display name: 'QuantityCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly quantityCompleted: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityOrdered'
+     *   display name: 'ReceiptId'
      */
-    readonly quantityOrdered: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RoutingStep'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routingStep: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RootCid'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScannedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scannedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TicketCode'
+     *   display name: 'StorageBackend'
      */
-    readonly ticketCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TicketId'
-     */
-    readonly ticketId: $PropType['string'];
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace JobTicket {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<JobTicket, JobTicket.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4322Receipt, Isco4322Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JobTicket.Props = keyof JobTicket.Props,
-  > = $Osdk.Instance<JobTicket, OPTIONS, K>;
+    K extends keyof Isco4322Receipt.Props = keyof Isco4322Receipt.Props,
+  > = $Osdk.Instance<Isco4322Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JobTicket.Props = keyof JobTicket.Props,
+    K extends keyof Isco4322Receipt.Props = keyof Isco4322Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface JobTicket extends $ObjectTypeDefinition {
+export interface Isco4322Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'JobTicket';
-  primaryKeyApiName: 'ticketId';
+  apiName: 'Isco4322Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: JobTicket.ObjectSet;
-    props: JobTicket.Props;
-    linksType: JobTicket.Links;
-    strictProps: JobTicket.StrictProps;
-    requiredProps: 'ticketId';
-    apiName: 'JobTicket';
-    description: 'An individual work-order ticket scanned by the production-tracking robot, carrying routing and quantity data for a specific production step.';
-    displayName: 'Job Ticket';
+    objectSet: Isco4322Receipt.ObjectSet;
+    props: Isco4322Receipt.Props;
+    linksType: Isco4322Receipt.Links;
+    strictProps: Isco4322Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4322Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4322.';
+    displayName: 'ISCO-4322 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface JobTicket extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      run: $ObjectMetadata.Link<ProductionRun, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco4322SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ticketId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +205,39 @@ export interface JobTicket extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QuantityCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      quantityCompleted: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityOrdered'
+       *   display name: 'ReceiptId'
        */
-      quantityOrdered: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoutingStep'
+       *   display name: 'RepositoryAnchorId'
        */
-      routingStep: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RootCid'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScannedAt'
+       *   display name: 'SchemeEntryId'
        */
-      scannedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TicketCode'
+       *   display name: 'StorageBackend'
        */
-      ticketCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TicketId'
-       */
-      ticketId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface JobTicket extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.JobTicket';
+    rid: 'ri.Isco4322Receipt';
     status: 'ACTIVE';
-    titleProperty: 'ticketId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const JobTicket = {
+export const Isco4322Receipt = {
   type: 'object',
-  apiName: 'JobTicket',
+  apiName: 'Isco4322Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ticketId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.JobTicket',
+    rid: 'ri.Isco4322Receipt',
   },
-} satisfies JobTicket & { internalDoNotUseMetadata: { rid: string } } as JobTicket;
+} satisfies Isco4322Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4322Receipt;

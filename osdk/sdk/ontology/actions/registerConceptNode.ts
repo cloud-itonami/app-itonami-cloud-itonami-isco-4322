@@ -8,9 +8,33 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace scanJobTicket {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,46 +59,34 @@ export namespace scanJobTicket {
       nullable: false;
       type: 'string';
     };
-    quantityCompleted: {
-      displayName: 'QuantityCompleted';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    quantityOrdered: {
-      displayName: 'QuantityOrdered';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    routingStep: {
-      displayName: 'RoutingStep';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    runId: {
-      displayName: 'RunId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    scannedAt: {
-      displayName: 'ScannedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    ticketCode: {
-      displayName: 'TicketCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    ticketId: {
-      displayName: 'TicketId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +104,17 @@ export namespace scanJobTicket {
   };
 
   /**
-   * Records a robot scan event on a job ticket, updating scannedAt and quantityCompleted fields.
+   * Deterministically register a ISCO-4322 concept node from the official codebook.
    */
   export interface Params {
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +123,15 @@ export namespace scanJobTicket {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly quantityCompleted?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly quantityOrdered: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routingStep: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scannedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly ticketCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly ticketId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace scanJobTicket {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a robot scan event on a job ticket, updating scannedAt and quantityCompleted fields.
+     * Deterministically register a ISCO-4322 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: scanJobTicket.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<scanJobTicket.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records a robot scan event on a job ticket, updating scannedAt and quantityCompleted fields.
+ * Deterministically register a ISCO-4322 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [quantityCompleted]
- * @param {ActionParam.PrimitiveType<"integer">} quantityOrdered
- * @param {ActionParam.PrimitiveType<"string">} routingStep
- * @param {ActionParam.PrimitiveType<"string">} [runId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scannedAt]
- * @param {ActionParam.PrimitiveType<"string">} ticketCode
- * @param {ActionParam.PrimitiveType<"string">} ticketId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface scanJobTicket extends ActionDefinition<scanJobTicket.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'scanJobTicket';
-    description: 'Records a robot scan event on a job ticket, updating scannedAt and quantityCompleted fields.';
-    displayName: 'Scan Job Ticket';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-4322 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      JobTicket: {
+      Isco4322ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: scanJobTicket.ParamsDefinition;
-    rid: 'ri.action.scan-job-ticket';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'scan-job-ticket';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: scanJobTicket.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'scanJobTicket';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'scan-job-ticket';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const scanJobTicket: scanJobTicket = {
-  apiName: 'scanJobTicket',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'scan-job-ticket',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
