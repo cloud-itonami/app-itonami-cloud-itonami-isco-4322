@@ -1,5 +1,3 @@
-export { approveGovernedAction } from './actions/approveGovernedAction.js';
-export { captureWipSnapshot } from './actions/captureWipSnapshot.js';
-export { proposeRunClosure } from './actions/proposeRunClosure.js';
-export { scanJobTicket } from './actions/scanJobTicket.js';
-export { sealReconciliationEntry } from './actions/sealReconciliationEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

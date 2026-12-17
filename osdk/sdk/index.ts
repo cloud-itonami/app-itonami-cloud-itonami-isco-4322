@@ -1,22 +1,16 @@
-export {
-  approveGovernedAction,
-  captureWipSnapshot,
-  proposeRunClosure,
-  scanJobTicket,
-  sealReconciliationEntry,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ClerkingActor,
-  ClerkingGovernor,
-  JobTicket,
-  ProductionRun,
-  ReconciliationEntry,
-  WorkInProgressRecord,
+  RepositoryAnchor,
+  Isco4322ConceptNode,
+  Isco4322CrosswalkEdge,
+  Isco4322Receipt,
+  Isco4322SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

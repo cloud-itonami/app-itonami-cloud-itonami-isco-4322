@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JobTicket } from './JobTicket.js';
-import type { WorkInProgressRecord } from './WorkInProgressRecord.js';
-import type { ClerkingGovernor } from './ClerkingGovernor.js';
+import type { Isco4322ConceptNode } from './Isco4322ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionRun {
+export namespace Isco4322CrosswalkEdge {
   export type PropertyKeys =
-    | 'closedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isClosed'
-    | 'runId'
-    | 'runLabel'
-    | 'startedAt'
-    | 'ticketCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governor: $SingleLinkAccessor<ClerkingGovernor>;
-    readonly tickets: JobTicket.ObjectSet;
-    readonly wipRecords: WorkInProgressRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4322ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,39 +82,33 @@ export namespace ProductionRun {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsClosed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isClosed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunLabel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly runLabel: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TicketCount'
-     */
-    readonly ticketCount: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace ProductionRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionRun, ProductionRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4322CrosswalkEdge, Isco4322CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
-  > = $Osdk.Instance<ProductionRun, OPTIONS, K>;
+    K extends keyof Isco4322CrosswalkEdge.Props = keyof Isco4322CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4322CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
+    K extends keyof Isco4322CrosswalkEdge.Props = keyof Isco4322CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionRun extends $ObjectTypeDefinition {
+export interface Isco4322CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco4322CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionRun.ObjectSet;
-    props: ProductionRun.Props;
-    linksType: ProductionRun.Links;
-    strictProps: ProductionRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'ProductionRun';
-    description: 'A discrete manufacturing run tracked by the production-clerking robot, representing a batch of job tickets processed through the shop floor.';
-    displayName: 'Production Run';
+    objectSet: Isco4322CrosswalkEdge.ObjectSet;
+    props: Isco4322CrosswalkEdge.Props;
+    linksType: Isco4322CrosswalkEdge.Links;
+    strictProps: Isco4322CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4322CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4322 concepts to external registries.';
+    displayName: 'ISCO-4322 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,42 @@ export interface ProductionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governor: $ObjectMetadata.Link<ClerkingGovernor, false>;
-      tickets: $ObjectMetadata.Link<JobTicket, true>;
-      wipRecords: $ObjectMetadata.Link<WorkInProgressRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4322ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClosedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,39 +217,33 @@ export interface ProductionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsClosed'
+       *   display name: 'OntologyVerificationState'
        */
-      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunLabel'
+       *   display name: 'TargetConceptCode'
        */
-      runLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TicketCount'
-       */
-      ticketCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface ProductionRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionRun';
+    rid: 'ri.Isco4322CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionRun = {
+export const Isco4322CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionRun',
+  apiName: 'Isco4322CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionRun',
+    rid: 'ri.Isco4322CrosswalkEdge',
   },
-} satisfies ProductionRun & { internalDoNotUseMetadata: { rid: string } } as ProductionRun;
+} satisfies Isco4322CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4322CrosswalkEdge;
